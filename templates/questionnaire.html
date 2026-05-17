@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Assessment - PsyScreen AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; display: flex; flex-direction: column; min-height: 100vh; }
+        .container-form { max-width: 900px; margin: auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 30px; margin-bottom: 30px;}
+        .q-block { padding: 20px 0; border-bottom: 1px solid #eee; }
+        .q-text { font-weight: bold; font-size: 1.1em; display: block; margin-bottom: 15px; }
+        .options { display: flex; flex-direction: column; gap: 10px; padding-left: 20px; }
+        label { cursor: pointer; padding: 5px; border-radius: 4px; }
+        label:hover { background: #f1f8ff; }
+        .submit-btn { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 8px; font-size: 1.2em; font-weight: bold; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">  
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">PsyScreen AI</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link {% if test_type == 'hama' %}active fw-bold text-warning{% endif %}" href="/assessment/hama">HAM-A (Anxiety)</a></li>
+                    <li class="nav-item"><a class="nav-link {% if test_type == 'hamd' %}active fw-bold text-warning{% endif %}" href="/assessment/hamd">HAM-D (Depression)</a></li>
+                    <li class="nav-item"><a class="nav-link {% if test_type == 'ybocs' %}active fw-bold text-warning{% endif %}" href="/assessment/ybocs">Y-BOCS (OCD)</a></li>
+                    <li class="nav-item"><a class="nav-link {% if test_type == 'sss8' %}active fw-bold text-warning{% endif %}" href="/assessment/sss8">SSS-8 (Somatic)</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <a href="/logout" class="btn btn-sm btn-danger fw-bold">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-form flex-grow-1">
+        <form method="POST">
+            
+            {% if test_type == 'hama' %}
+                <h2 class="text-primary border-bottom pb-2">Hamilton Anxiety Rating Scale (HAM-A)</h2>
+                {% set hama_labels = ["Anxious mood  - Worries, anticipation of the worst, fearful anticipation, irritability.", "Tension - Feelings of tension, fatigability, startle response, moved to tears easily, trembling, feelings of restlessness, inability to relax.", "Fears-Of dark, of strangers, of being left alone, of animals, of traffic, of crowds", "Insomnia - Difficulty in falling asleep, broken sleep, unsatisfying sleep and fatigue on waking, dreams, nightmares, night terrors.", "Intellectual - Difficulty in concentration, poor memory", "Depressed mood - Loss of interest, lack of pleasure in hobbies, depression, early waking, diurnal swing", "Somatic (muscular) - Pains and aches, twitching, stiffness, myoclonic jerks, grinding of teeth, unsteady voice, increased muscular tone.", "Somatic (sensory)- Tinnitus, blurring of vision, hot and cold flushes, feelings of weakness, pricking sensation.", "Cardiovascular symptoms - Tachycardia, palpitations, pain in chest, throbbing of vessels, fainting feelings, missing beat. .", "Respiratory symptoms- Pressure or constriction in chest, choking feelings, sighing, dyspnea.", "Gastrointestinal symptoms - Difficulty in swallowing, wind abdominal pain, burning sensations, abdominal fullness, nausea, vomiting, borborygmi, looseness of bowels, loss of weight, constipation", "Genitourinary symptoms- Frequency of micturition, urgency of micturition, amenorrhea, menorrhagia, development of frigidity, premature ejaculation, loss of libido, impotence", "Autonomic symptoms- Dry mouth, flushing, pallor, tendency to sweat, giddiness, tension headache, raising of hair", "Behavior at interview - Fidgeting, restlessness or pacing, tremor of hands, furrowed brow, strained face, sighing or rapid respiration, facial pallor, swallowing, etc."] %}
+                {% for label in hama_labels %}
+                <div class="q-block">
+                    <span class="q-text">{{ loop.index }}. {{ label }}</span>
+                    <div class="options">
+                        <label><input type="radio" name="hama{{ loop.index }}" value="0" required> 0 - Not present</label>
+                        <label><input type="radio" name="hama{{ loop.index }}" value="1"> 1 - Mild</label>
+                        <label><input type="radio" name="hama{{ loop.index }}" value="2"> 2 - Moderate</label>
+                        <label><input type="radio" name="hama{{ loop.index }}" value="3"> 3 - Severe</label>
+                        <label><input type="radio" name="hama{{ loop.index }}" value="4"> 4 - Extreme</label>
+                    </div>
+                </div>
+                {% endfor %}
+
+            {% elif test_type == 'hamd' %}
+                <h2 class="text-success border-bottom pb-2">Hamilton Depression Rating Scale (HAM-D)</h2>
+
+                <div class="q-block">
+                    <span class="q-text">1. DEPRESSED MOOD (sadness, hopeless, helpless, worthless)</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd1" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd1" value="1"> 1 - These feeling states indicated only on questioning.</label>
+                        <label><input type="radio" name="hamd1" value="2"> 2 - These feeling states spontaneously reported verbally.</label>
+                        <label><input type="radio" name="hamd1" value="3"> 3 - Communicates feeling states non-verbally.</label>
+                        <label><input type="radio" name="hamd1" value="4"> 4 - Patient reports virtually only these feeling states.</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">2. FEELINGS OF GUILT</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd2" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd2" value="1"> 1 - Self-reproach, feels he/she has let people down</label>
+                        <label><input type="radio" name="hamd2" value="2"> 2 - Ideas of guilt</label>
+                        <label><input type="radio" name="hamd2" value="3"> 3 - Present illness is a punishment; delusions of guilt</label>
+                        <label><input type="radio" name="hamd2" value="4"> 4 - Hallucinations of guilt</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">3. SUICIDE</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd3" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd3" value="1"> 1 - Feels life is not worth living</label>
+                        <label><input type="radio" name="hamd3" value="2"> 2 - Wishes he/she were dead</label>
+                        <label><input type="radio" name="hamd3" value="3"> 3 - Suicidal ideas or gestures</label>
+                        <label><input type="radio" name="hamd3" value="4"> 4 - Attempts at suicide</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">4. INSOMNIA - Initial (Difficulty in falling asleep)</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd4" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd4" value="1"> 1 - Occasional</label>
+                        <label><input type="radio" name="hamd4" value="2"> 2 - Frequent</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">5. INSOMNIA - Middle (Complains of being restless and disturbed during the night)</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd5" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd5" value="1"> 1 - Occasional</label>
+                        <label><input type="radio" name="hamd5" value="2"> 2 - Frequent</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">6. INSOMNIA - Delayed (Waking in early hours of the morning and unable to fall asleep again)</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd6" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd6" value="1"> 1 - Occasional</label>
+                        <label><input type="radio" name="hamd6" value="2"> 2 - Frequent</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">7. WORK AND INTERESTS</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd7" value="0" required> 0 - No difficulty</label>
+                        <label><input type="radio" name="hamd7" value="1"> 1 - Feelings of incapacity, listlessness, indecision</label>
+                        <label><input type="radio" name="hamd7" value="2"> 2 - Loss of interest in hobbies, decreased social activities</label>
+                        <label><input type="radio" name="hamd7" value="3"> 3 - Productivity decreased</label>
+                        <label><input type="radio" name="hamd7" value="4"> 4 - Unable to work.</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">8. RETARDATION (Slowness of thought, speech, and activity; apathy; stupor.)</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd8" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd8" value="1"> 1 - Slight retardation at interview</label>
+                        <label><input type="radio" name="hamd8" value="2"> 2 - Obvious retardation at interview</label>
+                        <label><input type="radio" name="hamd8" value="3"> 3 - Interview difficult</label>
+                        <label><input type="radio" name="hamd8" value="4"> 4 - Complete stupor</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">9. AGITATION (Restlessness associated with anxiety.)</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd9" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd9" value="1"> 1 - Occasional</label>
+                        <label><input type="radio" name="hamd9" value="2"> 2 - Frequent</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">10. ANXIETY - PSYCHIC</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd10" value="0" required> 0 - No difficulty</label>
+                        <label><input type="radio" name="hamd10" value="1"> 1 - Tension and irritability</label>
+                        <label><input type="radio" name="hamd10" value="2"> 2 - Worrying about minor matters</label>
+                        <label><input type="radio" name="hamd10" value="3"> 3 - Apprehensive attitude</label>
+                        <label><input type="radio" name="hamd10" value="4"> 4 - Fears</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">11. ANXIETY - SOMATIC</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd11" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd11" value="1"> 1 - Mild</label>
+                        <label><input type="radio" name="hamd11" value="2"> 2 - Moderate</label>
+                        <label><input type="radio" name="hamd11" value="3"> 3 - Severe</label>
+                        <label><input type="radio" name="hamd11" value="4"> 4 - Incapacitating</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">12. SOMATIC SYMPTOMS - GASTROINTESTINAL</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd12" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd12" value="1"> 1 - Mild</label>
+                        <label><input type="radio" name="hamd12" value="2"> 2 - Severe</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">13. SOMATIC SYMPTOMS - GENERAL</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd13" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd13" value="1"> 1 - Mild</label>
+                        <label><input type="radio" name="hamd13" value="2"> 2 - Severe</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">14. GENITAL SYMPTOMS</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd14" value="0" required> 0 - Absent</label>
+                        <label><input type="radio" name="hamd14" value="1"> 1 - Mild</label>
+                        <label><input type="radio" name="hamd14" value="2"> 2 - Severe</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">15. HYPOCHONDRIASIS</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd15" value="0" required> 0 - Not present</label>
+                        <label><input type="radio" name="hamd15" value="1"> 1 - Self-absorption (bodily)</label>
+                        <label><input type="radio" name="hamd15" value="2"> 2 - Preoccupation with health</label>
+                        <label><input type="radio" name="hamd15" value="3"> 3 - Querulous attitude</label>
+                        <label><input type="radio" name="hamd15" value="4"> 4 - Hypochondriacal delusions</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">16. WEIGHT LOSS</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd16" value="0" required> 0 - No weight loss</label>
+                        <label><input type="radio" name="hamd16" value="1"> 1 - Slight</label>
+                        <label><input type="radio" name="hamd16" value="2"> 2 - Obvious or severe</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">17. INSIGHT</span>
+                    <div class="options">
+                        <label><input type="radio" name="hamd17" value="0" required> 0 - No loss</label>
+                        <label><input type="radio" name="hamd17" value="1"> 1 - Partial or doubtful loss</label>
+                        <label><input type="radio" name="hamd17" value="2"> 2 - Loss of insight</label>
+                    </div>
+                </div>
+
+            {% elif test_type == 'ybocs' %}
+                <h2 class="text-warning border-bottom pb-2">Yale-Brown Obsessive Compulsive Scale (Y-BOCS)</h2>
+
+                <div class="q-block">
+                    <span class="q-text">1. How much time do you spend on obsessive thoughts?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs1" value="0" required> 0 = None</label>
+                        <label><input type="radio" name="ybocs1" value="1"> 1 = 0-1 hr/day</label>
+                        <label><input type="radio" name="ybocs1" value="2"> 2 = 1 to 3 hrs/day</label>
+                        <label><input type="radio" name="ybocs1" value="3"> 3 = 3 to 8 hrs/day</label>
+                        <label><input type="radio" name="ybocs1" value="4"> 4 = Greater than 8 hrs/day</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">2. How much do your obsessive thoughts interfere with your personal, social, or work life?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs2" value="0" required> 0 = None</label>
+                        <label><input type="radio" name="ybocs2" value="1"> 1 = Mild</label>
+                        <label><input type="radio" name="ybocs2" value="2"> 2 = Definite but manageable</label>
+                        <label><input type="radio" name="ybocs2" value="3"> 3 = Substantial interference</label>
+                        <label><input type="radio" name="ybocs2" value="4"> 4 = Severe</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">3. How much do your obsessive thoughts distress you?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs3" value="0" required> 0 = None</label>
+                        <label><input type="radio" name="ybocs3" value="1"> 1 = Little</label>
+                        <label><input type="radio" name="ybocs3" value="2"> 2 = Moderate but manageable</label>
+                        <label><input type="radio" name="ybocs3" value="3"> 3 = Severe</label>
+                        <label><input type="radio" name="ybocs3" value="4"> 4 = Near constant and disabling</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">4. How hard do you try to resist your obsessions?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs4" value="0" required> 0 = Always try</label>
+                        <label><input type="radio" name="ybocs4" value="1"> 1 = Try much of the time</label>
+                        <label><input type="radio" name="ybocs4" value="2"> 2 = Try some of the time</label>
+                        <label><input type="radio" name="ybocs4" value="3"> 3 = Rarely try, often yield</label>
+                        <label><input type="radio" name="ybocs4" value="4"> 4 = Never try, often yield</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">5. How much control do you have over your obsessive thoughts?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs5" value="0" required> 0 = Complete control</label>
+                        <label><input type="radio" name="ybocs5" value="1"> 1 = Much control</label>
+                        <label><input type="radio" name="ybocs5" value="2"> 2 = Some control</label>
+                        <label><input type="radio" name="ybocs5" value="3"> 3 = Little control</label>
+                        <label><input type="radio" name="ybocs5" value="4"> 4 = No control</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">6. How much time do you spend performing compulsive behaviors?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs6" value="0" required> 0 = None</label>
+                        <label><input type="radio" name="ybocs6" value="1"> 1 = 0-1 hr/day</label>
+                        <label><input type="radio" name="ybocs6" value="2"> 2 = 1 to 3 hrs/day</label>
+                        <label><input type="radio" name="ybocs6" value="3"> 3 = 3 to 8 hrs/day</label>
+                        <label><input type="radio" name="ybocs6" value="4"> 4 = Greater than 8 hrs/day</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">7. How much do your compulsive behaviors interfere with your personal, social, or work life?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs7" value="0" required> 0 = None</label>
+                        <label><input type="radio" name="ybocs7" value="1"> 1 = Mild</label>
+                        <label><input type="radio" name="ybocs7" value="2"> 2 = Definite but manageable</label>
+                        <label><input type="radio" name="ybocs7" value="3"> 3 = Substantial interference</label>
+                        <label><input type="radio" name="ybocs7" value="4"> 4 = Severe</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">8. How anxious would you feel if you were prevented from performing your compulsive behaviors?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs8" value="0" required> 0 = None</label>
+                        <label><input type="radio" name="ybocs8" value="1"> 1 = Little</label>
+                        <label><input type="radio" name="ybocs8" value="2"> 2 = Moderate but manageable</label>
+                        <label><input type="radio" name="ybocs8" value="3"> 3 = Severe</label>
+                        <label><input type="radio" name="ybocs8" value="4"> 4 = Nearly constant, disabling</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">9. How hard do you try to resist your compulsive behaviors?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs9" value="0" required> 0 = Always try</label>
+                        <label><input type="radio" name="ybocs9" value="1"> 1 = Try much of the time</label>
+                        <label><input type="radio" name="ybocs9" value="2"> 2 = Try some of the time</label>
+                        <label><input type="radio" name="ybocs9" value="3"> 3 = Rarely try, often yield</label>
+                        <label><input type="radio" name="ybocs9" value="4"> 4 = Never try, often yield</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">10. How much control do you have over your compulsive behaviors?</span>
+                    <div class="options">
+                        <label><input type="radio" name="ybocs10" value="0" required> 0 = Complete control</label>
+                        <label><input type="radio" name="ybocs10" value="1"> 1 = Much control</label>
+                        <label><input type="radio" name="ybocs10" value="2"> 2 = Some control</label>
+                        <label><input type="radio" name="ybocs10" value="3"> 3 = Little control</label>
+                        <label><input type="radio" name="ybocs10" value="4"> 4 = No control</label>
+                    </div>
+                </div>
+
+            {% elif test_type == 'sss8' %}
+                <h2 class="text-info border-bottom pb-2">Somatic Symptom Scale - 8 (SSS-8)</h2>
+                <p class="mb-4">During the past 7 days, how much have you been bothered by any of the following problems?</p>
+
+                <div class="q-block">
+                    <span class="q-text">1. Stomach or bowel problems</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss1" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss1" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss1" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss1" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss1" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">2. Back pain</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss2" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss2" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss2" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss2" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss2" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">3. Pain in your arms, legs, or joints</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss3" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss3" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss3" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss3" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss3" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">4. Headaches</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss4" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss4" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss4" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss4" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss4" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">5. Chest pain or shortness of breath</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss5" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss5" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss5" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss5" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss5" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">6. Dizziness</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss6" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss6" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss6" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss6" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss6" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">7. Feeling tired or having low energy</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss7" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss7" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss7" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss7" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss7" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+                <div class="q-block">
+                    <span class="q-text">8. Trouble sleeping</span>
+                    <div class="options">
+                        <label><input type="radio" name="sss8" value="0" required> 0 = Not at all</label>
+                        <label><input type="radio" name="sss8" value="1"> 1 = A little bit</label>
+                        <label><input type="radio" name="sss8" value="2"> 2 = Somewhat</label>
+                        <label><input type="radio" name="sss8" value="3"> 3 = Quite a bit</label>
+                        <label><input type="radio" name="sss8" value="4"> 4 = Very much</label>
+                    </div>
+                </div>
+
+            {% endif %}
+
+            <button type="submit" class="submit-btn">Check Result</button>
+        </form>
+    </div>
+
+    <footer class="bg-dark text-light text-center py-4 mt-auto">
+        <div class="container"><p class="mb-0">&copy; 2026 PsyScreen AI.</p></div>
+    </footer>
+</body>
+</html>

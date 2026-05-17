@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mental Health Assessment</title>
+</head>
+<body>
+
+<h1>Mental Health Questionnaire</h1>
+
+<form action="/predict" method="post">
+
+<h2>HAM-A (Anxiety)</h2>
+
+<!-- Example loop style -->
+{% for i in range(1,15) %}
+<label>HAM-A Question {{i}}</label>
+<select name="hama{{i}}">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select><br><br>
+{% endfor %}
+
+<h2>HAM-D (Depression)</h2>
+
+{% for i in range(1,18) %}
+<label>HAM-D Question {{i}}</label>
+<select name="hamd{{i}}">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select><br><br>
+{% endfor %}
+
+<h2>Y-BOCS (OCD)</h2>
+
+{% for i in range(1,11) %}
+<label>Y-BOCS Question {{i}}</label>
+<select name="ybocs{{i}}">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select><br><br>
+{% endfor %}
+
+<h2>SSS-8 (Somatic)</h2>
+
+{% for i in range(1,9) %}
+<label>SSS Question {{i}}</label>
+<select name="sss{{i}}">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+</select><br><br>
+{% endfor %}
+
+<button type="submit">Submit</button>
+
+</form>
+
+</body>
+</html>
